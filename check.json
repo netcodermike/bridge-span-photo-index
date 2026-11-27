@@ -1,0 +1,66 @@
+{
+  "command": [
+    "node",
+    "app.mjs"
+  ],
+  "expected": {
+    "indexed_photos": 3,
+    "spans_missing_views": 1,
+    "outside_span": [
+      {
+        "file": "approach.jpg",
+        "station_m": 58,
+        "view": "context"
+      }
+    ],
+    "binder": [
+      {
+        "span": "A",
+        "stations_m": [
+          10,
+          30
+        ],
+        "missing_views": [
+          "deck"
+        ],
+        "photos": [
+          {
+            "file": "a-side.jpg",
+            "station_m": 20,
+            "view": "north-side"
+          }
+        ]
+      },
+      {
+        "span": "B",
+        "stations_m": [
+          30,
+          55
+        ],
+        "missing_views": [],
+        "photos": [
+          {
+            "file": "b-deck.jpg",
+            "station_m": 30,
+            "view": "deck"
+          }
+        ]
+      },
+      {
+        "span": "C",
+        "stations_m": [
+          60,
+          80
+        ],
+        "missing_views": [],
+        "photos": [
+          {
+            "file": "c-east.jpg",
+            "station_m": 80,
+            "view": "elevation"
+          }
+        ]
+      }
+    ]
+  }
+}
