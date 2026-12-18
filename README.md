@@ -19,3 +19,7 @@ Give the spans and photo stations in meters from the same origin. Each span incl
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+
+## Report field `retake_list`
+
+Generate a field checklist with one entry per missing span and view. JSON input supports UTF-8 with or without a byte order mark.

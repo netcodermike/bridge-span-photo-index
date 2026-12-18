@@ -66,6 +66,7 @@ function analyze(data) {
     };
   });
   return {
+    retake_list: binder.flatMap(({span, missing_views}) => missing_views.map(view => ({span, view}))),
     indexed_photos: data.photos.length - outside.length,
     spans_missing_views: binder.filter(span => span.missing_views.length).length,
     outside_span: outside,
@@ -75,7 +76,7 @@ function analyze(data) {
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node app.mjs input.json')
-  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8')))))
+  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, '')))))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 2
